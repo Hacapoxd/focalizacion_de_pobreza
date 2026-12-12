@@ -1,0 +1,5 @@
+Grupo,Hogares,hacinamiento,cocina_lena_bosta,piso_tierra,es_rural,indice_servicios,tasa_dependencia
+VP: Pobre detectado,67,2.577,0.507,0.672,0.716,3.313,0.304
+FN: Pobre no detectado,11,1.461,0.182,0.091,0.273,4.273,0.306
+FP: No pobre alertado,80,2.147,0.412,0.6,0.7,3.35,0.293
+VN: No pobre correcto,67,1.383,0.194,0.194,0.343,4.075,0.179
