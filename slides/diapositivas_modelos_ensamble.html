@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semana 5: Modelos de Ensamble — CAPIA TINTAYA HARRISON</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #f97316;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 48px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      height: 100%;
+      max-height: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 38px 46px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 40px; line-height: 1.15; margin-bottom: 14px; color: #ffffff; }
+    h2 { font-size: 30px; line-height: 1.2; margin-bottom: 18px; color: var(--accent); }
+    h3 { font-size: 19px; margin-bottom: 8px; color: #e2e8f0; }
+    p, li { font-size: 18px; line-height: 1.5; color: #e2e8f0; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .highlight { color: var(--accent); font-weight: 700; }
+    .highlight-orange { color: var(--accent2); font-weight: 700; }
+    img.chart {
+      max-width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--accent); font-weight: 700; background: rgba(15, 23, 42, 0.7); }
+    tr.best-row { background: rgba(56, 189, 248, 0.12); font-weight: 600; }
+    .footer-bar {
+      height: 48px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .controls button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+    .controls button:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div>
+        <span class="tag">EXPOSICIÓN DE CURSO · SEMANA 5</span>
+        <h1>Modelos de Ensamble<br/><span style="color: var(--accent);">Aplicados a la Focalización de Pobreza en Perú y Puno</span></h1>
+        <p style="margin-top: 18px; color: var(--muted);">Uso de datos reales de la Encuesta Nacional de Hogares (ENAHO 2024 — INEI) en Python + Positron.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box"><h3>Estudiante</h3><p>CAPIA TINTAYA HARRISON</p></div>
+        <div class="box"><h3>Código / N.º</h3><p>221301 · N.º 5</p></div>
+        <div class="box"><h3>Tema Asignado</h3><p>Semana 5: Modelos de ensamble</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <span class="tag">CONCEPTO CLAVE</span>
+        <h2>¿Por qué usar Modelos de Ensamble?</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>El problema de un solo modelo</h3>
+            <ul>
+              <li>Un <strong>Árbol de Decisión</strong> individual es fácil de interpretar, pero muy sensible a pequeñas variaciones en los datos (<strong>alta varianza</strong>).</li>
+              <li>Si es muy profundo, memoriza ruido (<em>overfitting</em>); si es muy simple, no captura relaciones complejas (<strong>alto sesgo</strong>).</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>La idea del Ensamble</h3>
+            <ul>
+              <li>Combinar múltiples modelos débiles o base ("sabiduría de las multitudes") para obtener un predictor mucho más estable y preciso.</li>
+              <li>Tres grandes familias: <span class="highlight">Bagging</span> (reduce varianza), <span class="highlight-orange">Boosting</span> (reduce sesgo) y <span class="highlight">Stacking</span> (combina familias distintas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">Meta: equilibrar el compromiso sesgo–varianza (<em>bias-variance tradeoff</em>).</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <span class="tag">FAMILIA 1 · EN PARALELO</span>
+        <h2>Bagging y Random Forest (Reducción de Varianza)</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Bagging (Bootstrap Aggregating)</h3>
+            <ul>
+              <li>Genera <em>B</em> muestras aleatorias con reemplazo (<em>bootstrap</em>) del conjunto de entrenamiento.</li>
+              <li>Entrena un árbol independiente en cada muestra y combina sus votos o probabilidades por promedio.</li>
+              <li>Reduce drásticamente la varianza sin aumentar el sesgo.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Random Forest</h3>
+            <ul>
+              <li>Extiende Bagging añadiendo <strong>aleatoriedad de variables</strong>: en cada división del árbol solo evalúa un subconjunto aleatorio de <em>m</em> predictores.</li>
+              <li>Descorrelaciona los árboles entre sí, evitando que una sola variable domine todos los árboles.</li>
+              <li>Permite medir fácilmente la <strong>importancia de variables</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">En nuestro código: <code>BaggingClassifier</code> (100 árboles) y <code>RandomForestClassifier</code> (200 árboles, <code>class_weight="balanced"</code>).</p>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <span class="tag">FAMILIA 2 · SECUENCIAL</span>
+        <h2>Boosting: Gradient Boosting, XGBoost y LightGBM</h2>
+        <div class="grid-3">
+          <div class="box">
+            <h3>Gradient Boosting</h3>
+            <p>Entrena árboles de forma <strong>secuencial</strong>: cada nuevo árbol corrige los errores residuales (gradiente de la pérdida) del ensamble anterior, ponderados por una tasa de aprendizaje (<code>learning_rate</code>).</p>
+          </div>
+          <div class="box">
+            <h3>XGBoost</h3>
+            <p>Optimiza Gradient Boosting con <strong>regularización L1/L2</strong> para controlar complejidad, manejo nativo de desbalanceo (<code>scale_pos_weight</code>), submuestreo y cálculo paralelo por bloques.</p>
+          </div>
+          <div class="box">
+            <h3>LightGBM</h3>
+            <p>Usa histogramas y crecimiento por hojas (<em>leaf-wise</em>), logrando entrenamientos muy rápidos y gran precisión en datos tabulares de gran volumen.</p>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">Idea central: convertir muchos árboles pequeños (alto sesgo individual) en un predictor fuerte con bajo sesgo.</p>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <span class="tag">FAMILIA 3 · META-APRENDIZAJE</span>
+        <h2>Stacking (Stacked Generalization)</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>¿Cómo funciona?</h3>
+            <ul>
+              <li><strong>Nivel 0 (Modelos base):</strong> entrenamos algoritmos heterogéneos (en nuestro caso: <em>Random Forest</em>, <em>XGBoost</em> y <em>LightGBM</em>).</li>
+              <li><strong>Validación cruzada (5 folds):</strong> genera predicciones fuera de muestra (<em>out-of-fold</em>) para no filtrar información.</li>
+              <li><strong>Nivel 1 (Meta-modelo):</strong> una <em>Regresión Logística</em> aprende el peso óptimo para combinar las probabilidades del Nivel 0.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>¿Cuándo conviene?</h3>
+            <ul>
+              <li>Cuando distintos modelos cometen errores en hogares diferentes.</li>
+              <li>Permite aprovechar simultáneamente la estabilidad de Random Forest y la capacidad discriminativa de Boosting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">Implementado con <code>StackingClassifier(estimators=[rf, xgb, lgbm], final_estimator=LogisticRegression, cv=5)</code>.</p>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <span class="tag">PROBLEMÁTICA ORIGINAL · PERÚ Y PUNO</span>
+        <h2>Focalización de Pobreza Monetaria (ENAHO 2024 — INEI)</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Motivación Real</h3>
+            <ul>
+              <li>Programas sociales como el <strong>SISFOH</strong> necesitan identificar hogares vulnerables sin medir directamente ingresos o gastos mensuales.</li>
+              <li><strong>Cero fuga de datos:</strong> excluimos ingresos y gastos; usamos solo <strong>26 variables estructurales</strong> de vivienda, servicios básicos, NBI y composición del hogar.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Datos Reales Integrados</h3>
+            <ul>
+              <li><strong>Módulo 34 (Sumaria) + Módulo 01 (Vivienda):</strong> <strong>33,691 hogares</strong> en todo el Perú.</li>
+              <li><strong>Puno (UBIGEO 21):</strong> <strong>1,123 hogares</strong>, con una tasa de pobreza muestral de <span class="highlight-orange">34.82%</span> frente al <span class="highlight">20.22%</span> nacional.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">Partición estratificada 80/20 preservando la proporción de pobreza y de hogares de Puno.</p>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div>
+        <span class="tag">ANÁLISIS EXPLORATORIO (EDA)</span>
+        <h2>Brecha de Pobreza: Perú vs. Puno</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/01_pobreza_peru_vs_puno.png" alt="Brecha de pobreza Perú vs Puno" />
+          <img class="chart" src="../outputs/figures/02_vivienda_y_pobreza_puno.png" alt="Vivienda y pobreza en Puno" />
+        </div>
+      </div>
+      <p style="color: var(--muted);">En Puno rural la pobreza alcanza 41.1%, y carencias como piso de tierra o cocinar con leña/bosta marcan fuertes diferencias.</p>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div>
+        <span class="tag">RESULTADOS COMPARATIVOS</span>
+        <h2>Comparación de los 7 Modelos: Perú vs. Puno</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/04_comparacion_modelos.png" alt="Comparación de modelos" />
+          <div>
+            <table>
+              <thead>
+                <tr><th>Modelo</th><th>AUC Perú</th><th>F1 Perú</th><th>AUC Puno</th><th>F1 Puno</th><th>Recall Puno</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Árbol Base</td><td>0.7840</td><td>0.4954</td><td>0.6270</td><td>0.5150</td><td>0.7692</td></tr>
+                <tr><td>Bagging</td><td>0.8089</td><td>0.5212</td><td>0.7234</td><td>0.5806</td><td>0.6923</td></tr>
+                <tr><td>Random Forest</td><td>0.8177</td><td>0.5284</td><td>0.7411</td><td>0.5951</td><td>0.7821</td></tr>
+                <tr><td>Grad. Boosting</td><td>0.8261</td><td>0.4277</td><td>0.7375</td><td>0.5113</td><td>0.4359</td></tr>
+                <tr class="best-row"><td>XGBoost</td><td>0.8301</td><td>0.5379</td><td>0.7503</td><td>0.5956</td><td>0.8590</td></tr>
+                <tr><td>LightGBM</td><td>0.8272</td><td>0.5369</td><td>0.7334</td><td>0.5887</td><td>0.8718</td></tr>
+                <tr><td>Stacking</td><td>0.8287</td><td>0.5348</td><td>0.7430</td><td>0.5841</td><td>0.8462</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">En Puno, el Árbol Base cae a 0.6270 de AUC, mientras XGBoost sube a 0.7503 (+0.1233) con 85.9% de Recall.</p>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div>
+        <span class="tag">EVALUACIÓN DETALLADA</span>
+        <h2>Curvas ROC y Matriz de Confusión (XGBoost)</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/05_curvas_roc.png" alt="Curvas ROC" />
+          <img class="chart" src="../outputs/figures/06_matriz_confusion_mejor_modelo.png" alt="Matriz de confusión" />
+        </div>
+      </div>
+      <p style="color: var(--muted);">El balanceo de clases permite priorizar la detección de hogares pobres (alto Recall) evitando excluir familias vulnerables.</p>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div>
+        <span class="tag">INTERPRETACIÓN DE RESULTADOS</span>
+        <h2>Variables Estructurales Más Determinantes</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/07_importancia_variables.png" alt="Importancia de variables" />
+          <div class="box">
+            <h3>Lectura para Puno y Perú</h3>
+            <ul>
+              <li><strong>1. Hacinamiento (11.6%) y habitaciones por persona (9.2%):</strong> reflejan vulnerabilidad habitacional directa.</li>
+              <li><strong>2. Cocina con leña o bosta (7.4%, #1 en XGBoost con 13.4%):</strong> indicador clave en la sierra rural puneña.</li>
+              <li><strong>3. Material del piso (7.1%) y piso de tierra (3.6%):</strong> estrechamente ligado a pobreza extrema y salud infantil.</li>
+              <li><strong>4. Tasa de dependencia económica (6.8%):</strong> hogares con más miembros por cada perceptor de ingresos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">Promedio normalizado de importancia entre Random Forest, XGBoost y LightGBM.</p>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide">
+      <div>
+        <span class="tag">CIERRE</span>
+        <h2>Conclusiones y Recomendaciones</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Hallazgos Técnicos</h3>
+            <ul>
+              <li>Todos los ensambles superan ampliamente al Árbol de Decisión individual, especialmente al generalizar a un departamento específico como <strong>Puno</strong>.</li>
+              <li><strong>XGBoost</strong> alcanzó el mayor ROC-AUC en Perú (<strong>0.8301</strong>) y en Puno (<strong>0.7503</strong>), mientras <strong>Gradient Boosting</strong> sin balanceo mostró la importancia de tratar el desbalance de clases.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Aplicación Práctica</h3>
+            <ul>
+              <li>Un modelo de ensamble entrenado solo con variables observables de vivienda permite <strong>focalizar programas sociales</strong> en zonas altoandinas con alta cobertura (85.9% Recall en Puno).</li>
+              <li>Todo el código, datos procesados y notebook son 100% reproducibles en <strong>Positron</strong> y públicos en GitHub.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p style="color: var(--muted);">¡Muchas gracias! Repositorio: github.com/Hacapoxd/focalizacion_de_pobreza</p>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    <span>CAPIA TINTAYA HARRISON (221301) · Semana 5: Modelos de Ensamble</span>
+    <span id="counter">Diapositiva 1 / 11</span>
+    <div class="controls">
+      <button onclick="prevSlide()">← Anterior</button>
+      <button onclick="nextSlide()">Siguiente →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    function show(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      document.getElementById("counter").textContent = `Diapositiva ${idx + 1} / ${slides.length}`;
+    }
+    function nextSlide() { show(idx + 1); }
+    function prevSlide() { show(idx - 1); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+  </script>
+</body>
+</html>
