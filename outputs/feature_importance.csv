@@ -1,0 +1,27 @@
+Variable,Etiqueta,RF_Importancia,XGB_Importancia,LGBM_Importancia,Importancia_Normalizada
+hacinamiento,Hacinamiento (personas/dormitorio),0.1466,0.1125,0.0893,0.1162
+habitaciones_por_persona,Habitaciones por persona,0.121,0.0439,0.1105,0.0918
+cocina_lena_bosta,Cocina con leña o bosta,0.0639,0.1341,0.0243,0.0741
+P103,Material del piso,0.0721,0.082,0.0577,0.0706
+DOMINIO,Dominio geográfico,0.0595,0.0324,0.1145,0.0688
+tasa_dependencia,Tasa de dependencia económica,0.0851,0.0443,0.0755,0.0683
+MIEPERHO,Miembros del hogar,0.0616,0.0328,0.0772,0.0572
+P102,Material de paredes,0.0448,0.0362,0.0485,0.0432
+ESTRATO,Estrato geográfico,0.0423,0.0171,0.0655,0.0417
+usa_gas,Usa gas para cocinar,0.0291,0.0543,0.0258,0.0364
+piso_tierra,Piso de tierra,0.0382,0.0668,0.0037,0.0362
+tiene_tv_cable,Tiene TV por cable,0.0225,0.0574,0.028,0.036
+P103A,Material del techo,0.0363,0.0246,0.0395,0.0335
+indice_servicios,Índice de servicios básicos (0-5),0.0338,0.0181,0.0382,0.03
+tiene_internet,Tiene internet en el hogar,0.0117,0.0387,0.021,0.0238
+P105A,Régimen de tenencia,0.018,0.0133,0.0368,0.0227
+es_puno,Reside en Puno,0.0075,0.0418,0.0142,0.0212
+PERCEPHO,Perceptores de ingreso,0.0217,0.0132,0.0252,0.02
+pared_material_noble,Pared de material noble,0.0279,0.0255,0.0027,0.0187
+tiene_celular,Tiene teléfono celular,0.0083,0.0257,0.0157,0.0165
+total_nbi,Total de NBI (0-5),0.0122,0.0154,0.0208,0.0162
+es_rural,Área rural,0.0109,0.018,0.0177,0.0155
+P101,Tipo de vivienda,0.0057,0.0162,0.0165,0.0128
+desague_red_publica,Desagüe por red pública,0.0095,0.0137,0.0122,0.0118
+agua_red_publica,Agua por red pública,0.0061,0.0112,0.0105,0.0093
+tiene_electricidad,Tiene electricidad,0.0037,0.0107,0.0087,0.0077
