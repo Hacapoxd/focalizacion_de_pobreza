@@ -44,6 +44,8 @@ Siguiendo un enfoque realista de focalización social (tipo **SISFOH**), los mod
 
 ![Comparación de modelos](outputs/figures/04_comparacion_modelos.png)
 ![Importancia de variables](outputs/figures/07_importancia_variables.png)
+![Umbral Precision vs Recall](outputs/figures/08_umbral_precision_recall.png)
+![Perfil de errores en Puno](outputs/figures/09_perfil_errores_puno.png)
 
 ---
 
@@ -65,11 +67,12 @@ Siguiendo un enfoque realista de focalización social (tipo **SISFOH**), los mod
 
 3. **Ejecutar el pipeline completo de Data Science:**
    ```bash
-   python src/download_data.py   # Descarga ENAHO 2024 (Módulo 01 y 34) desde INEI
-   python src/clean_data.py      # Integra y limpia 33,691 hogares
-   python src/eda.py             # Genera gráficos exploratorios Perú vs Puno
-   python src/features.py        # Construye 26 variables estructurales
-   python src/train_models.py    # Entrena y compara los 7 modelos
+   python src/download_data.py        # Descarga ENAHO 2024 (Módulo 01 y 34) desde INEI
+   python src/clean_data.py           # Integra y limpia 33,691 hogares
+   python src/eda.py                  # Genera gráficos exploratorios Perú vs Puno
+   python src/features.py             # Construye 26 variables estructurales
+   python src/train_models.py         # Entrena y compara los 7 modelos
+   python src/threshold_and_errors.py # Optimiza umbrales y analiza errores en Puno
    ```
 
 4. **Abrir la demostración interactiva en Positron:**
