@@ -73,9 +73,9 @@ def build_pdf(youtube_url: str, out_path: Path) -> None:
 
     # Summary card
     summary_box = FancyBboxPatch(
-        (0.06, 0.12),
+        (0.06, 0.105),
         0.88,
-        0.37,
+        0.385,
         boxstyle="round,pad=0.01",
         facecolor="#ffffff",
         edgecolor="#cbd5e1",
@@ -89,25 +89,27 @@ def build_pdf(youtube_url: str, out_path: Path) -> None:
         "a partir de 26 características estructurales de vivienda y hogar (enfoque tipo SISFOH, sin fuga de "
         "datos de ingreso o gasto), usando microdatos reales del INEI (ENAHO 2024: 33,691 hogares en Perú; "
         "1,123 hogares en Puno, donde la tasa muestral de pobreza alcanza 34.82% frente a 20.22% nacional).",
-        "Métodos comparados en Python + Positron: Árbol de Decisión (Base) frente a 6 ensambles: Bagging, "
-        "Random Forest, Gradient Boosting, XGBoost, LightGBM y Stacking (RF + XGBoost + LightGBM con meta-modelo "
-        "de Regresión Logística).",
+        "Métodos comparados en Python + Positron: Líneas base (Árbol de Decisión y Regresión Logística) frente "
+        "a modelos de ensamble: Bagging, Random Forest (con error OOB), AdaBoost, Gradient Boosting / "
+        "HistGradientBoosting (con parada temprana), XGBoost, LightGBM y Stacking.",
         "Resultados clave: En Perú, XGBoost obtuvo el mayor ROC-AUC (0.8301) y F1-Score (0.5379) frente al "
         "Árbol Base (0.7840). En Puno, el Árbol Base cayó a 0.6270 por alta varianza, mientras XGBoost alcanzó "
-        "0.7503 de ROC-AUC, 0.5956 de F1-Score y 85.90% de Recall. Las variables más determinantes fueron el "
-        "hacinamiento, habitaciones por persona, uso de leña o bosta para cocinar, material del piso y tasa de dependencia.",
+        "0.7503 de ROC-AUC, 0.5956 de F1-Score y 85.90% de Recall (OOB AUC en RF = 0.8176 vs. Test = 0.8177). "
+        "Las variables más determinantes (impureza y permutación) fueron hacinamiento, habitaciones por persona, "
+        "tasa de dependencia, uso de leña o bosta para cocinar y material del piso.",
     ]
 
-    y_cursor = 0.435
+    y_cursor = 0.436
     for para in paragraphs:
-        wrapped = fill(para, width=92)
-        ax.text(0.085, y_cursor, wrapped, color="#334155", fontsize=10, va="top", linespacing=1.4)
-        y_cursor -= 0.032 * (wrapped.count("\n") + 1) + 0.018
+        wrapped = fill(para, width=90)
+        n_lines = wrapped.count("\n") + 1
+        ax.text(0.085, y_cursor, wrapped, color="#334155", fontsize=9.8, va="top", linespacing=1.42)
+        y_cursor -= 0.0205 * n_lines + 0.016
 
     ax.text(
         0.50,
-        0.07,
-        "Generado de forma reproducible con src/ y docs/generate_pdf.py",
+        0.055,
+        "FINESI – UNA Puno  |  Ciencia de Datos 2026-II  |  Repositorio reproducible en GitHub",
         color="#64748b",
         fontsize=9,
         ha="center",
