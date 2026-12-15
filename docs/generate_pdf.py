@@ -66,7 +66,7 @@ def build_pdf(youtube_url: str, out_path: Path) -> None:
     )
     ax.add_patch(links_box)
     ax.text(0.085, 0.655, "ENLACES DEL PROYECTO Y VIDEO", color="#1e3a8a", fontsize=11, fontweight="bold")
-    ax.text(0.085, 0.618, "Repositorio público en GitHub (código, datos procesados y 13 commits):", color="#1e293b", fontsize=10.5, fontweight="bold")
+    ax.text(0.085, 0.618, "Repositorio público en GitHub (código, datos procesados y 17 commits):", color="#1e293b", fontsize=10.5, fontweight="bold")
     ax.text(0.085, 0.592, REPO_URL, color="#1d4ed8", fontsize=10.5)
     ax.text(0.085, 0.556, "Video de exposición en YouTube (público, 15–20 min, cámara encendida):", color="#1e293b", fontsize=10.5, fontweight="bold")
     ax.text(0.085, 0.530, youtube_url, color="#b91c1c" if "PENDIENTE" in youtube_url else "#1d4ed8", fontsize=10.5)

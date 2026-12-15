@@ -46,6 +46,9 @@ Siguiendo un enfoque realista de focalización social (tipo **SISFOH**), los mod
 ![Importancia de variables](outputs/figures/07_importancia_variables.png)
 ![Umbral Precision vs Recall](outputs/figures/08_umbral_precision_recall.png)
 ![Perfil de errores en Puno](outputs/figures/09_perfil_errores_puno.png)
+![OOB y Permutación](outputs/figures/10_oob_y_permutacion.png)
+![Demo 3 hogares Puno](outputs/figures/11_demo_hogares_puno.png)
+![Curva sobreajuste Boosting](outputs/figures/12_curva_sobreajuste_boosting.png)
 
 ---
 
@@ -73,6 +76,9 @@ Siguiendo un enfoque realista de focalización social (tipo **SISFOH**), los mod
    python src/features.py             # Construye 26 variables estructurales
    python src/train_models.py         # Entrena y compara los 7 modelos
    python src/threshold_and_errors.py # Optimiza umbrales y analiza errores en Puno
+   python src/course_alignment.py     # OOB, importancia por permutación, AdaBoost y parada temprana
+   python src/demo_hogares_puno.py    # Simulación con 3 hogares reales de Puno
+   python src/boosting_overfitting.py # Curva de sobreajuste de Boosting
    ```
 
 4. **Abrir la demostración interactiva en Positron:**
