@@ -1,0 +1,4 @@
+Caso,Realidad,Area,Hacinamiento,Piso_tierra,Cocina_lena_bosta,Prob_Arbol_Base,Prob_Random_Forest,Prob_XGBoost
+Caso 1: Hogar rural vulnerable,Pobre,Rural,2.0,Sí,Sí,0.807,0.913,0.945
+Caso 2: Hogar urbano consolidado,No pobre,Urbano,0.33,No,No,0.018,0.002,0.0
+"Caso 3: Caso difícil (Árbol falla, XGB acierta)",Pobre,Rural,1.0,Sí,Sí,0.0,0.596,0.742
