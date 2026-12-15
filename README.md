@@ -4,7 +4,8 @@
 - **Estudiante:** CAPIA TINTAYA HARRISON  
 - **Código:** `221301` (N.º 5)  
 - **IDE:** Positron + Python 3.12  
-- **Repositorio:** https://github.com/Hacapoxd/focalizacion_de_pobreza
+- **Repositorio:** https://github.com/Hacapoxd/focalizacion_de_pobreza  
+- **Video en YouTube:** https://youtu.be/LhsXgmWyv_M
 
 ---
 
