@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="design_system.css" />
 </head>
 <body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   <div class="deck">
     <!-- Slide 1 -->
     <section class="slide active">
@@ -159,8 +160,14 @@
       <div>
         <span class="tag">RESULTADOS COMPARATIVOS</span>
         <h2>Comparación de Modelos: Perú vs. Puno</h2>
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-value highlight-orange">0.627</div><div class="kpi-label">Árbol Base en Puno (AUC)</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight-emerald">0.750</div><div class="kpi-label">XGBoost en Puno (+0.123)</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight">0.830</div><div class="kpi-label">XGBoost en Perú (AUC)</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight-emerald">85.9%</div><div class="kpi-label">Recall en Puno (XGBoost)</div></div>
+        </div>
         <div class="grid-2">
-          <img class="chart" src="../outputs/figures/04_comparacion_modelos.png" alt="Comparación de modelos" />
+          <img class="chart" style="max-height: 315px;" src="../outputs/figures/04_comparacion_modelos.png" alt="Comparación de modelos" />
           <div>
             <table>
               <thead>
@@ -279,6 +286,7 @@
     <div class="controls">
       <button onclick="prevSlide()">← Anterior</button>
       <button onclick="nextSlide()">Siguiente →</button>
+      <button onclick="toggleFullscreen()" title="Pantalla completa (tecla F)">Pantalla completa (F)</button>
       <button onclick="toggleCamGuide()" title="Mostrar/ocultar zona segura de cámara (tecla C)">Cámara (C)</button>
     </div>
     <span id="counter">Diapositiva 1 / 13</span>
@@ -289,21 +297,32 @@
 
   <script>
     const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressFill = document.getElementById("progressFill");
     let idx = 0;
     function show(n) {
       slides[idx].classList.remove("active");
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add("active");
       document.getElementById("counter").textContent = `Diapositiva ${idx + 1} / ${slides.length}`;
+      progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
     }
     function nextSlide() { show(idx + 1); }
     function prevSlide() { show(idx - 1); }
     function toggleCamGuide() { document.body.classList.toggle("show-cam-guide"); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === " ") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
       if (e.key.toLowerCase() === "c") toggleCamGuide();
+      if (e.key.toLowerCase() === "f") toggleFullscreen();
     });
+    show(0);
   </script>
 </body>
 </html>
