@@ -94,8 +94,7 @@ Siguiendo un enfoque realista de focalización social (tipo **SISFOH**), los mod
 │   └── processed/            # Bases limpias y con ingeniería de variables
 ├── docs/
 │   ├── generate_pdf.py       # Generador de ficha PDF de 1 página
-│   ├── entrega_exposicion_221301.pdf
-│   └── guion_exposicion_15_20min.md
+│   └── entrega_exposicion_221301.pdf
 ├── notebooks/
 │   └── exposicion_modelos_ensamble.ipynb
 ├── outputs/
